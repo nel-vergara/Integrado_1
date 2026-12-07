@@ -1,0 +1,6 @@
+target/
+.local-db/
+logs/
+backups/
+database/*.db
+.env

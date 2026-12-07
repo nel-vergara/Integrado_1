@@ -1,0 +1,17 @@
+# Copiar a /etc/systemd/system/ (servidor Linux)
+[Unit]
+Description=Medina Fragrances
+After=network.target postgresql.service
+
+[Service]
+User=medina
+WorkingDirectory=/opt/medina
+EnvironmentFile=/etc/medina/medina.env
+Environment=SPRING_PROFILES_ACTIVE=prod
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/medina/fragrance-app.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "type": "java", "name": "Medina - local (H2)", "request": "launch",
+      "mainClass": "com.medina.fragrances.fragrance_app.FragranceAppApplication",
+      "projectName": "fragrance-app", "cwd": "${workspaceFolder}/BD2-PROYECTO-FINAL", "env": { "SPRING_PROFILES_ACTIVE": "local" } },
+    { "type": "java", "name": "Medina - PostgreSQL", "request": "launch",
+      "mainClass": "com.medina.fragrances.fragrance_app.FragranceAppApplication",
+      "projectName": "fragrance-app", "cwd": "${workspaceFolder}/BD2-PROYECTO-FINAL", "env": { "SPRING_PROFILES_ACTIVE": "postgres" } }
+  ]
+}

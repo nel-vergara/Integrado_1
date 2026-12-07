@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    ports: ["5433:5432"]
+    environment:
+      POSTGRES_DB: bd_fragrances
+      POSTGRES_USER: ${DB_USERNAME:?definir en .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?definir en .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d bd_fragrances"]
+      interval: 10s
+      retries: 6
+  app:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/bd_fragrances
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?definir en .env}
+    volumes: [applogs:/app/logs]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+volumes:
+  pgdata:
+  applogs:
